@@ -30,6 +30,9 @@ const UI={
 /* the Google button shows by itself once Google sign-in is turned on in Supabase */
 let GOOGLE=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:KEY}}).then(r=>r.json()).then(j=>{GOOGLE=!!(j&&j.external&&j.external.google);if(GOOGLE)refresh()}).catch(()=>{});
 
+/* the account door stays hidden until the server has the Tuhfa table (404 = not set up yet) */
+let READY=false;fetch(SB+'/rest/v1/'+TABLE+'?select=user_id&limit=0',{headers:{apikey:KEY}}).then(r=>{READY=r.status!==404;if(READY)refresh()}).catch(()=>{});
+
 /* ---------- local progress ---------- */
 const SKIP=new Set(['tuhfa2.owner','tuhfa2.remind','tuhfa2.remindT','tuhfa2.goRemind']);
 const synced=k=>k.startsWith('tuhfa2.')&&!SKIP.has(k);
@@ -152,6 +155,7 @@ function signedIn(a){const m=get(MK);
 
 /* ---------- entry points: Settings panel and the Progress page ---------- */
 function panel(){const a=get(AK),m=get(MK);
+ if(!READY&&!a)return `<div class="panel" id="acPanel" hidden></div>`;
  return `<div class="panel" id="acPanel"><h3>${X('Save progress across phones','حفظ التقدّم على كل الأجهزة')}</h3>
   <p class="note" style="margin:0">${a?`${esc(a.email)}${m&&m.at?' · '+X('saved','محفوظ')+' '+esc(when(m.at)):''}`:X('Optional and free. Without an account, progress stays on this phone.','اختياري ومجاني. بدون حساب يبقى التقدّم على هذا الجهاز.')}</p>
   <button class="btn out" type="button" data-acc>${a?X('Your account','حسابك'):X('Create account or sign in','إنشاء حساب أو الدخول')}</button></div>`}
