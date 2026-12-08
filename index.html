@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tasnim.goatcounter.com; media-src 'self' blob:; connect-src 'self' https://*.goatcounter.com; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tasnim.goatcounter.com; media-src 'self' blob:; connect-src 'self' https://*.goatcounter.com https://pvxhnyioqiiaaysgfpix.supabase.co; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>متن تحفة الأطفال · Matn Tuhfat al-Atfal</title>
 <meta name="description" content="متن تحفة الأطفال والغلمان في تجويد القرآن للشيخ سليمان الجمزوري: ٦١ بيتًا مشكولة مع معاني الكلمات، وترجمة إنجليزية وحروف لاتينية، وأدوات للحفظ والألعاب والاختبار. Matn Tuhfat al-Atfal with tashkeel, word meanings, English translation, transliteration, memorization, games and quizzes.">
@@ -17,6 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23234a73'/%3E%3Cpath d='M20 13c-2.5-2-6-2.5-9-2v16c3-.5 6.5 0 9 2 2.5-2 6-2.5 9-2V11c-3-.5-6.5 0-9 2zM20 13v16' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/ScheherazadeNew-Regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff" as="font" type="font/woff" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "متن تحفة الأطفال · Matn Tuhfat al-Atfal", "url": "https://alfirdows.github.io/tuhfa/", "inLanguage": ["ar", "en"], "about": {"@type": "Book", "name": "تحفة الأطفال والغلمان في تجويد القرآن", "alternateName": ["Tuhfat al-Atfal", "Tuhfatul Atfal", "متن تحفة الأطفال"], "author": {"@type": "Person", "name": "سليمان بن حسين الجمزوري", "alternateName": "Sulayman al-Jamzuri"}, "inLanguage": "ar"}}</script>
+<script>/* back from Google sign-in: keep the sign-in that came back in the address for account.js, before the page reads the address */(function(){var h=location.hash;if(!/access_token=|error_description=/.test(h))return;var p=new URLSearchParams(h.slice(1));try{sessionStorage.setItem("tuhfaGret",JSON.stringify({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),expires_in:+p.get("expires_in")||3600}))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#home")})();</script>
 <script>try{var th=(JSON.parse(localStorage.getItem("tuhfa2.settings"))||{}).theme;if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>/* Layout: limestone pages with deep tile-blue and turquoise accents and small touches of gold, after the stonework,
    striped (ablaq) arches and painted lattice of classical Islamic architecture. Amiri (book Naskh) for the matn,
@@ -1732,6 +1733,7 @@ html[lang="ar"] body,html[lang="ar"] body *,[lang="ar"],[lang="ar"] *{letter-spa
 </div></footer>
 <div id="sheet"></div><div id="modal"></div><div id="print"></div>
 <script src="run.js?v=7" defer></script>
+<script src="account.js?v=1" defer></script>
 <script>
 /* One audio at a time (same on every site): whenever any sound starts (lesson audio, a word, a recording, English),
    every other sound stops first, and each player is told so it can reset its buttons. */
@@ -2560,6 +2562,7 @@ const Sheet={
   $("#shm").onclick=()=>{Mem.setup={from:v,to:c[1]};ps.set("memRange",Mem.setup);Mem.run=null;location.hash="#memorize"};$("#shs").onclick=()=>shareVerse(v);$("#shp").onclick=()=>printVerses([v]);
   $("#sheet .gl").onclick=e=>{const b=e.target.closest("[data-gi]");if(!b)return;const gi=+b.dataset.gi;const k=$(`#v${v} .w[data-g="${gi}"]`);if(k){const [vv,hh,ii]=k.dataset.k.split(":").map(Number);this.word(vv,hh,ii,gi)}}}
 };
+window.TUHFA_UI={open:h=>Sheet.open(h),close:()=>Sheet.close(),toast:m=>toast(m,"",3400)};
 
 /* ================= shared pieces ================= */
 function rangePicker(obj,onChange,onPick){const best=bestMap();const isCh=c=>obj.from===c[0]&&obj.to===c[1];const tab=obj._tab||"ch";
@@ -3212,7 +3215,7 @@ const Prog={render(){const best=bestMap();const done=chaptersDone(best);
   ${weakHTML()}
   ${pathHTML()}
   ${HON.html()}
-  <div class="panel"><h3>${t("chapters")}</h3><div class="list">${CH.map((c,i)=>{const vs=range(c[0],c[1]);const got=vs.filter(v=>(best[v]||0)>=80).length;return `<div class="it"><div class="g"><a class="chl" href="#poem/c${i+1}"><b>${chName(i)}</b></a><div class="prog" style="margin-top:6px"><i style="width:${got/vs.length*100}%"></i></div></div><span class="pill ${done.includes(i)?"ok":""}">${num(got)}/${num(vs.length)}</span>${done.includes(i)?`<button class="btn sm out" type="button" data-cert="${i}">${IC.print}${t("certificate")}</button>`:""}</div>`}).join("")}</div></div></div>`;
+  <div class="panel"><h3>${t("chapters")}</h3><div class="list">${CH.map((c,i)=>{const vs=range(c[0],c[1]);const got=vs.filter(v=>(best[v]||0)>=80).length;return `<div class="it"><div class="g"><a class="chl" href="#poem/c${i+1}"><b>${chName(i)}</b></a><div class="prog" style="margin-top:6px"><i style="width:${got/vs.length*100}%"></i></div></div><span class="pill ${done.includes(i)?"ok":""}">${num(got)}/${num(vs.length)}</span>${done.includes(i)?`<button class="btn sm out" type="button" data-cert="${i}">${IC.print}${t("certificate")}</button>`:""}</div>`}).join("")}</div></div>${window.TUHFA_ACCT?TUHFA_ACCT.panel():`<div class="panel" id="acPanel" hidden></div>`}</div>`;
  bindWeek($("#progRoot"));PATH.bind($("#progRoot"),k=>{location.hash="#poem/c"+(+k+1)});HON.check();$("#prRep").onclick=()=>printReport();$$("[data-cert]").forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.cert];printCert(LANG==="ar"?`<span lang="ar">${c[2]}</span>`:`${esc(c[3])} · <span lang="ar">${c[2]}</span>`,`${t("verses")} ${num(c[0])}–${num(c[1])}`)})}};
 
 /* ================= LEARNERS ================= */
@@ -3309,6 +3312,7 @@ const Settings={render(){const seg=(k,arr)=>`<div class="seg" data-k="${k}">${ar
    <div class="it"><div class="t">${t("goalTitle")}<small>${t("goalSub")}</small></div>${seg("goal",[["easy",t("easy")],["medium",t("medium")],["fast",t("fast")],["chap",t("chapGoal")],["custom",t("custom")]])}${ST.goal==="custom"?`<input class="num" id="goalN" type="number" min="1" max="61" value="${goalN()}" inputmode="numeric" aria-label="${t("goalTitle")}">`:""}</div>
    <div class="it"><div class="t">${t("theme")}</div>${seg("theme",[["system",t("thSys")],["light",t("thLight")],["dark",t("thDark")]])}</div>
    <div class="it"><div class="t">${t("textSize")}</div><div class="sizer"><button type="button" data-fs="-1">A−</button><button type="button" data-fs="1">A+</button></div></div></div>
+  ${window.TUHFA_ACCT?TUHFA_ACCT.panel():`<div class="panel" id="acPanel" hidden></div>`}
   ${remindHTML()}
   <div class="panel set"><h3>${t("memSet")}</h3>
    <div class="it"><div class="t">${t("triesSet")}<small>${t("triesSub")}</small></div>${seg("tries",[[1,num(1)],[2,num(2)],[3,num(3)],[0,t("noLimit")]])}</div>
