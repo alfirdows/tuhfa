@@ -3,8 +3,8 @@
 Written 2026-12-02 from the shared project's memory, its finished threads, and this repo's git history.
 **Read this whole file before doing any work on Tuhfa.** It holds the owner's rules, every decision, what was built, and what was declined, so nothing has to be asked twice.
 
-- Site: https://alfirdows.github.io/tuhfa-/
-- Repo: https://github.com/alfirdows/tuhfa- (old name `fastaqim/tuhfa-` still redirects for git; old `fastaqim.github.io` Pages links do NOT redirect)
+- Site: https://alfirdows.github.io/tuhfa/
+- Repo: https://github.com/alfirdows/tuhfa (renamed from `tuhfa-` on 2026-12-08; owner said nobody had the old link, so no forwarding page. Old names `alfirdows/tuhfa-` and `fastaqim/tuhfa-` still redirect for git; old github.io Pages links do NOT redirect)
 - Sister site (built the same way, different project): 99 Names of Allah, https://alfirdows.github.io/99-names-of-Allah/ , repo `alfirdows/99-names-of-Allah`.
 - The full git history before 2026-10-28 was squashed into commit `2ee1259`; older details below come from project memory.
 
@@ -42,8 +42,8 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 
 - **Shared-features rule:** every feature, fix or style change goes to BOTH Tuhfa and 99 Names (and every future site), in every language, without being asked twice. All text lives in the translation tables; new languages = add a block + a `data-lg` button. (If Tuhfa now lives in its own project, tell the owner when a change should also go to 99 Names.)
 - **Tidy, don't remove:** reorganize buttons; never remove a button or feature unless the owner explicitly asks.
-- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v71`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
-- Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the `fastaqim/tuhfa-` remote URL (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
+- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v73`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
+- Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the repo's remote URL (`fastaqim/tuhfa-` worked before the rename) (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
 - **Visitor count:** GoatCounter (account set in `GOAT` in index.html), private, nothing shown to visitors. Automated visits never count (`navigator.webdriver`, headless/playwright/bot user agents, localhost/file). Private Visits panel in Settings, unlocked per device by an owner hash link (see code). Needs "Allow adding visitor counts" ticked in GoatCounter.
 - **LICENSE:** all rights reserved (commit `8521e54`), shared publicly only so the site runs.
 
