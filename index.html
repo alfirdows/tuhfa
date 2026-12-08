@@ -2586,7 +2586,6 @@ window.TUHFA_UI={open:h=>Sheet.open(h),close:()=>Sheet.close(),toast:m=>toast(m,
    [shamela page id, printed page], one per chapter in CH order; checked on shamela.ws/book/37615 on 2026-12-08. */
 const SRC={book:37615,ed:"Dār al-Kutub al-ʿIlmiyyah, Beirut, 2000",edAr:"دار الكتب العلمية، بيروت، ٢٠٠٠م",ch:[[19,25,"مقدمة المتن"],[22,28,"أحكام النون الساكنة والتنوين"],[31,37,"أحكام الميم والنون المشددتين"],[33,39,"أحكام الميم الساكنة"],[36,42,"حكم لام أل ولام الفعل"],[41,47,"في المثلين والمتقاربين والمتجانسين"],[46,52,"المدود: أقسام المد"],[48,54,"المدود: أحكام المد"],[51,57,"المدود: أقسام المد اللازم"],[57,63,"المدود: الخاتمة"]]};
 const IC_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7.5h8M8 11h5"/></svg>';
-const IC_OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 function srcCard(v){const [id,pg,hd]=SRC.ch[chOf(v)];const ar=LANG==="ar";
  return `<div class="srccard" id="srcCard" ${ar?'dir="rtl" lang="ar"':'lang="en"'}><h4>${IC_BOOK}${ar?"مصدر الشرح":"Where this comes from"}</h4>
   <p>${ar?"المعنى والترجمة ومعاني الكلمات هنا تلخيصٌ مختصر بعبارة مبسّطة كُتب لهذا الموقع، وليس نقلاً عن عالمٍ بعينه، فيُرجى مراجعته مع الشيخ.":"The meaning, translation and word notes here are a short, plain summary written for this site. They are not quoted from a scholar, so please review them with your teacher."}</p>
@@ -2594,7 +2593,7 @@ function srcCard(v){const [id,pg,hd]=SRC.ch[chOf(v)];const ar=LANG==="ar";
    <b>${ar?"الوافي في كيفية ترتيل القرآن الكريم":"al-Wāfī fī Kayfiyyat Tartīl al-Qur’ān"}</b>
    <small>${ar?`أحمد محمود عبد السميع الحفيان · ${SRC.edAr}`:`Aḥmad Maḥmūd ʿAbd al-Samīʿ al-Ḥafyān · ${SRC.ed}`}</small>
    <small>${ar?`الباب الأول «شرح متن تحفة الأطفال» · عنوان: «${hd}» · ص${num(pg)} من الطبعة المطبوعة`:`Part 1 “Sharḥ matn Tuḥfat al-Aṭfāl” · heading: “<span lang="ar">${hd}</span>” · printed p. ${pg}`}</small>
-   <small>${ar?"يفتح في المكتبة الشاملة (نسخة رقمية للطبعة نفسها). إن اختلفت طبعتك فابحث عن العنوان المذكور.":"Opens al-Maktabah al-Shāmilah (the digital copy of that edition). If your edition differs, look for the heading shown."}</small></span><span class="go">${IC_OUT}</span></a></div>`}
+   <small>${ar?"يفتح في المكتبة الشاملة (نسخة رقمية للطبعة نفسها). إن اختلفت طبعتك فابحث عن العنوان المذكور.":"Opens al-Maktabah al-Shāmilah (the digital copy of that edition). If your edition differs, look for the heading shown."}</small></span></a></div>`}
 document.querySelectorAll("#poemText .aux").forEach(a=>{const b=a.closest("[id^='v']");if(!b)return;a.insertAdjacentHTML("beforeend",`<button class="srcb" type="button" data-src="${b.id.slice(1)}">${IC_BOOK}<span class="l-en" lang="en">Source</span><span class="l-ar" lang="ar" dir="rtl">المصدر</span></button>`)});
 
 /* ================= shared pieces ================= */
