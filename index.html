@@ -1597,6 +1597,22 @@ html[lang="ar"] .hero .kicker,.hero .kicker[lang="ar"]{font-family:"Name","Amiri
 /* Arabic letters always join: no letter spacing on Arabic text anywhere (Safari pulls joined letters apart). */
 html[lang="ar"] body,html[lang="ar"] body *,[lang="ar"],[lang="ar"] *{letter-spacing:0!important}
 @media (max-width:360px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px))!important;padding-right:max(18px,env(safe-area-inset-right,0px))!important}.hero .frame{padding:46px 18px 38px!important}}
+/* Source of meanings (2026-12-08): honest label + link to a scholar's explanation */
+.srcb{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;margin-top:2px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:600 .84rem/1.2 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s,border-color .15s}
+.srcb svg{width:15px;height:15px;flex:none}
+.srcb:active,.srcb:hover{color:var(--acc);border-color:var(--acc)}
+.srccard{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+.srccard h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 1rem/1.4 var(--font);color:var(--ink)}
+.srccard h4 svg{width:18px;height:18px;color:var(--acc);flex:none}
+.srccard p{margin:0 0 12px;color:var(--muted);font-size:.95rem;line-height:1.75}
+.srccard .lk{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none}
+.srccard .lk:active,.srccard .lk:hover{border-color:var(--acc)}
+.srccard .lk .k{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.srccard .lk b{display:block;font-weight:700;color:var(--ink);line-height:1.5}
+.srccard .lk small{display:block;color:var(--muted);font-size:.82rem;line-height:1.5;margin-top:2px}
+.srccard .lk .go{margin-inline-start:auto;color:var(--acc);flex:none}
+.srccard .lk .go svg{width:18px;height:18px}
+@media print{.srcb,.srccard{display:none!important}}
 </style>
 </head>
 <body>
@@ -1729,7 +1745,7 @@ html[lang="ar"] body,html[lang="ar"] body *,[lang="ar"],[lang="ar"] *{letter-spa
  
  
  <div class="visits"><span id="visits" hidden></span><span><span class="l-en" lang="en">Since 2026</span><span class="l-ar" lang="ar" dir="rtl">منذ ٢٠٢٦</span></span></div>
- <p><span class="l-en" lang="en">The Arabic text follows the printed edition used in class. Meanings, translation and transliteration follow the classical commentaries, including the author’s own <i>Fatḥ al-Aqfāl</i>. Please review them with your teacher. Progress and recordings stay on your own device.</span><span class="l-ar" lang="ar" dir="rtl">النص العربي على الطبعة المعتمدة في الدرس، والمعاني والترجمة على ما في الشروح المعروفة، ومنها «فتح الأقفال» للناظم. يُرجى مراجعتها مع الشيخ. تقدّمك وتسجيلاتك محفوظة على جهازك فقط.</span></p>
+ <p><span class="l-en" lang="en">The Arabic text follows the printed edition used in class. The meanings, translation and transliteration are short, plain summaries written for this site, not quotations from scholars. Tap “Source” under any verse to open a scholar’s explanation of its chapter, and please review them with your teacher. Progress and recordings stay on your own device.</span><span class="l-ar" lang="ar" dir="rtl">النص العربي على الطبعة المعتمدة في الدرس. أما المعاني والترجمة والكتابة بالحروف اللاتينية فتلخيصٌ مبسّط كُتب لهذا الموقع، وليست نقلاً عن العلماء. اضغط «المصدر» تحت أي بيت لفتح شرح بابه عند أهل العلم، ويُرجى مراجعتها مع الشيخ. تقدّمك وتسجيلاتك محفوظة على جهازك فقط.</span></p>
 </div></footer>
 <div id="sheet"></div><div id="modal"></div><div id="print"></div>
 <script src="run.js?v=7" defer></script>
@@ -2489,7 +2505,7 @@ function reciteNow(v){unlockAudio();Player.stop();const saved=v==null?ps.get("se
 function verseInView(){const el=$$(".poem [id^='v']").find(e=>e.offsetParent&&e.getBoundingClientRect().bottom>140);return el?+el.id.slice(1):null}
 $("#pbRecite").onclick=()=>reciteNow(verseInView()||(Book.on()?CH[Book.i][0]:PBar.v||1));
 $("#listenAll").onclick=()=>{unlockAudio();PBar.v=hereV();Player.playVerses(range(PBar.v,61))};
-poemEl.addEventListener("click",e=>{const w=e.target.closest(".w");if(w){const [v,h,i]=w.dataset.k.split(":").map(Number);Sheet.word(v,h,i,w.dataset.g);return}
+poemEl.addEventListener("click",e=>{const sb=e.target.closest(".srcb");if(sb){Sheet.word(+sb.dataset.src,-1,-1,null);const c=$("#srcCard");if(c)setTimeout(()=>c.scrollIntoView({block:"end",behavior:"smooth"}),60);return}const w=e.target.closest(".w");if(w){const [v,h,i]=w.dataset.k.split(":").map(Number);Sheet.word(v,h,i,w.dataset.g);return}
  const n=e.target.closest("[data-verse]");if(n){Sheet.word(+n.dataset.verse,-1,-1,null);return}const tr=e.target.closest(".tr");if(tr)sayEn(tr.dataset.say,tr)});
 
 /* ================= zoom fits the screen: all lines grow together and shrink just enough to fit, words never move ================= */
@@ -2557,12 +2573,29 @@ const Sheet={
    <button class="btn sm out" type="button" id="shm">${t("memFrom")}</button><button class="btn sm out" type="button" id="shs">${IC.share}${t("shareV")}</button><button class="btn sm out" type="button" id="shp">${IC.print}${t("printV")}</button></div>
    <span class="note">${LANG==="ar"?R().ar:R().en}</span>
    <div class="vmean">${LANG==="ar"?arB+enB:enB+arB}</div>${(()=>{const ex=document.querySelector(`#v${v} .ex`);return ex?`<details class="ex" open>${ex.innerHTML.replace(/^<summary>/,"<summary>")}</details>`:""})()}<div class="note" style="font-weight:700">${t("wordsIn")}</div>
-   <div class="gl">${G[v].w.map((e2,gi)=>`<button type="button" data-gi="${gi}" class="${ent===e2?"on":""}"><span class="gw" lang="ar">${e2[0]}</span><span class="ga" lang="ar">${e2[1]}</span><span class="ge" lang="en">${esc(e2[2])}</span></button>`).join("")}</div>`);
+   <div class="gl">${G[v].w.map((e2,gi)=>`<button type="button" data-gi="${gi}" class="${ent===e2?"on":""}"><span class="gw" lang="ar">${e2[0]}</span><span class="ga" lang="ar">${e2[1]}</span><span class="ge" lang="en">${esc(e2[2])}</span></button>`).join("")}</div>${srcCard(v)}`);
   const sw2=$("#shw");if(sw2)sw2.onclick=()=>{unlockAudio();Player.playSeg(seg,1,"word")};$("#shv").onclick=()=>{unlockAudio();PBar.v=v;Player.playSeg(AUDIO.verses[v],ST.rep||1,"verse",v)};const se=$("#she");if(se)se.onclick=()=>sayEn(G[v].en,se);
   $("#shm").onclick=()=>{Mem.setup={from:v,to:c[1]};ps.set("memRange",Mem.setup);Mem.run=null;location.hash="#memorize"};$("#shs").onclick=()=>shareVerse(v);$("#shp").onclick=()=>printVerses([v]);
   $("#sheet .gl").onclick=e=>{const b=e.target.closest("[data-gi]");if(!b)return;const gi=+b.dataset.gi;const k=$(`#v${v} .w[data-g="${gi}"]`);if(k){const [vv,hh,ii]=k.dataset.k.split(":").map(Number);this.word(vv,hh,ii,gi)}}}
 };
 window.TUHFA_UI={open:h=>Sheet.open(h),close:()=>Sheet.close(),toast:m=>toast(m,"",3400)};
+
+/* ================= source of meanings (2026-12-08) =================
+   Meanings, translation and word notes are the site's own plain summary (not quoted). Each chapter links to a scholar's explanation
+   of that chapter: al-Wafi fi Kayfiyyat Tartil al-Quran, Ahmad Mahmud Abd al-Sami' al-Hafyan (Dar al-Kutub al-Ilmiyya, 2000), on Shamela.
+   [shamela page id, printed page], one per chapter in CH order; checked on shamela.ws/book/37615 on 2026-12-08. */
+const SRC={book:37615,ed:"Dār al-Kutub al-ʿIlmiyyah, Beirut, 2000",edAr:"دار الكتب العلمية، بيروت، ٢٠٠٠م",ch:[[19,25,"مقدمة المتن"],[22,28,"أحكام النون الساكنة والتنوين"],[31,37,"أحكام الميم والنون المشددتين"],[33,39,"أحكام الميم الساكنة"],[36,42,"حكم لام أل ولام الفعل"],[41,47,"في المثلين والمتقاربين والمتجانسين"],[46,52,"المدود: أقسام المد"],[48,54,"المدود: أحكام المد"],[51,57,"المدود: أقسام المد اللازم"],[57,63,"المدود: الخاتمة"]]};
+const IC_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7.5h8M8 11h5"/></svg>';
+const IC_OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+function srcCard(v){const [id,pg,hd]=SRC.ch[chOf(v)];const ar=LANG==="ar";
+ return `<div class="srccard" id="srcCard" ${ar?'dir="rtl" lang="ar"':'lang="en"'}><h4>${IC_BOOK}${ar?"مصدر الشرح":"Where this comes from"}</h4>
+  <p>${ar?"المعنى والترجمة ومعاني الكلمات هنا تلخيصٌ مختصر بعبارة مبسّطة كُتب لهذا الموقع، وليس نقلاً عن عالمٍ بعينه، فيُرجى مراجعته مع الشيخ.":"The meaning, translation and word notes here are a short, plain summary written for this site. They are not quoted from a scholar, so please review them with your teacher."}</p>
+  <a class="lk" href="https://shamela.ws/book/${SRC.book}/${id}" target="_blank" rel="noopener noreferrer"><span><span class="k">${ar?"شرح هذا الباب عند أهل العلم":"A scholar’s explanation of this chapter"}</span>
+   <b>${ar?"الوافي في كيفية ترتيل القرآن الكريم":"al-Wāfī fī Kayfiyyat Tartīl al-Qur’ān"}</b>
+   <small>${ar?`أحمد محمود عبد السميع الحفيان · ${SRC.edAr}`:`Aḥmad Maḥmūd ʿAbd al-Samīʿ al-Ḥafyān · ${SRC.ed}`}</small>
+   <small>${ar?`الباب الأول «شرح متن تحفة الأطفال» · عنوان: «${hd}» · ص${num(pg)} من الطبعة المطبوعة`:`Part 1 “Sharḥ matn Tuḥfat al-Aṭfāl” · heading: “<span lang="ar">${hd}</span>” · printed p. ${pg}`}</small>
+   <small>${ar?"يفتح في المكتبة الشاملة (نسخة رقمية للطبعة نفسها). إن اختلفت طبعتك فابحث عن العنوان المذكور.":"Opens al-Maktabah al-Shāmilah (the digital copy of that edition). If your edition differs, look for the heading shown."}</small></span><span class="go">${IC_OUT}</span></a></div>`}
+document.querySelectorAll("#poemText .aux").forEach(a=>{const b=a.closest("[id^='v']");if(!b)return;a.insertAdjacentHTML("beforeend",`<button class="srcb" type="button" data-src="${b.id.slice(1)}">${IC_BOOK}<span class="l-en" lang="en">Source</span><span class="l-ar" lang="ar" dir="rtl">المصدر</span></button>`)});
 
 /* ================= shared pieces ================= */
 function rangePicker(obj,onChange,onPick){const best=bestMap();const isCh=c=>obj.from===c[0]&&obj.to===c[1];const tab=obj._tab||"ch";
