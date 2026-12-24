@@ -110,7 +110,7 @@ Sections: Home, Poem (read), Memorize, Games (Practice), Quiz, Progress, Setting
 
 - Text: متن تحفة الأطفال والغلمان في تجويد القرآن, Sulaymān al-Jamzūrī (public domain).
 - Recitation: Shaykh Saʿd al-Ghāmidī, `audio/ghamdi.mp3`. **Where this file came from and its permission are not recorded in project memory: please verify** (see Open items).
-- Fonts: Scheherazade New, Amiri, IBM Plex Sans Arabic (all SIL OFL), self-hosted in `fonts/`.
+- Fonts (all SIL OFL, self-hosted in `fonts/` with licence texts): IBM Plex Sans Arabic and Scheherazade New (official unmodified files; do not subset them, their names are reserved for the originals), Amiri.
 - Visitor count: GoatCounter (free).
 - Tap-to-hear Quran ayahs (sister site): Ibrahim Al-Akhdar (Hafs), qurancomplex.gov.sa; don't use Quran.com word-by-word audio.
 - Cloud "Allowed domains" list used before: `huggingface.co *.huggingface.co hf.co *.hf.co shamela.ws *.shamela.ws dorar.net *.dorar.net qurancomplex.gov.sa *.qurancomplex.gov.sa everyayah.com *.everyayah.com quran.com *.quran.com *.qurancdn.com` (+ `apps.apple.com` was suggested once).
