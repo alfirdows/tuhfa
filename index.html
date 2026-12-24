@@ -15,15 +15,15 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="متن تحفة الأطفال">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23234a73'/%3E%3Cpath d='M20 13c-2.5-2-6-2.5-9-2v16c3-.5 6.5 0 9 2 2.5-2 6-2.5 9-2V11c-3-.5-6.5 0-9 2zM20 13v16' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/AlfirdowsNaskh-Regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ScheherazadeNew-Regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "متن تحفة الأطفال · Matn Tuhfat al-Atfal", "url": "https://alfirdows.github.io/tuhfa/", "inLanguage": ["ar", "en"], "about": {"@type": "Book", "name": "تحفة الأطفال والغلمان في تجويد القرآن", "alternateName": ["Tuhfat al-Atfal", "Tuhfatul Atfal", "متن تحفة الأطفال"], "author": {"@type": "Person", "name": "سليمان بن حسين الجمزوري", "alternateName": "Sulayman al-Jamzuri"}, "inLanguage": "ar"}}</script>
 <script>/* back from Google sign-in: keep the sign-in that came back in the address for account.js, before the page reads the address */(function(){var h=location.hash;if(!/access_token=|error_description=/.test(h))return;var p=new URLSearchParams(h.slice(1));try{sessionStorage.setItem("tuhfaGret",JSON.stringify({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),expires_in:+p.get("expires_in")||3600}))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#home")})();</script>
 <script>try{var th=(JSON.parse(localStorage.getItem("tuhfa2.settings"))||{}).theme;if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>/* Layout: limestone pages with deep tile-blue and turquoise accents and small touches of gold, after the stonework,
    striped (ablaq) arches and painted lattice of classical Islamic architecture. Amiri (book Naskh) for the matn,
    IBM Plex Sans Arabic for the interface. Font licences: CREDITS.txt */
-@font-face{font-family:"Book Naskh";src:url(fonts/AlfirdowsNaskh-Regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Book Naskh";src:url(fonts/AlfirdowsNaskh-Bold.woff) format("woff");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Book Naskh";src:url(fonts/ScheherazadeNew-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Book Naskh";src:url(fonts/ScheherazadeNew-Bold.woff) format("woff");font-weight:600 800;font-display:swap}
 @font-face{font-family:"Plex Arabic";src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Arabic";src:url(fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Plex Arabic";src:url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
@@ -728,7 +728,7 @@ footer{border-top:1px solid var(--line)!important}
 .hint .m.qt.h{color:color-mix(in srgb,var(--ink) 15%,transparent)}
 .qm{color:var(--gold);font-weight:700}
 
-/* verse text: Alfirdows Naskh (closest to the printed book: flat, no stacked letters) */
+/* verse text: Scheherazade New (closest to the printed book: flat, no stacked letters) */
 .hm{font-size:calc(2rem*var(--fs));line-height:2.15}
 @media (max-width:680px){.hm{font-size:calc(1.75rem*var(--fs))}}
 /* meaning under each line: smaller, plain font, its own colour */

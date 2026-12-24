@@ -10,7 +10,7 @@ AUDIO
 
 FONTS (all SIL Open Font License 1.1, https://openfontlicense.org; full texts are in the fonts/ folder)
 - IBM Plex Sans Arabic. Copyright 2017 IBM Corp. with Reserved Font Name "Plex". Original, unmodified files.
-- Alfirdows Naskh. A renamed, reduced version of a font by SIL Global. Copyright (c) 1994-2026 SIL Global. Not reviewed or endorsed by SIL.
+- Scheherazade New. Copyright (c) 1994-2026 SIL Global, with Reserved Font Names "Scheherazade" and "SIL". Original, unmodified files.
 - Amiri. Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
 
 CODE AND PICTURES
