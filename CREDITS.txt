@@ -1,0 +1,25 @@
+CREDITS AND LICENCES: Tuhfat al-Atfal site
+
+TEXT
+- The poem Tuhfat al-Atfal by Sulayman al-Jamzuri (completed 1198 AH, about 1784 CE) is in the public domain.
+- Meanings, English translation and transliteration were written for this site.
+- "Source" buttons only link to a scholar's book page. No text of that book is copied here.
+
+AUDIO
+- No recitation recording is included.
+
+FONTS (all SIL Open Font License 1.1, https://openfontlicense.org; full texts are in the fonts/ folder)
+- IBM Plex Sans Arabic. Copyright 2017 IBM Corp. with Reserved Font Name "Plex". Original, unmodified files.
+- Scheherazade New. Copyright (c) 1994-2026 SIL Global, with Reserved Font Names "Scheherazade" and "SIL". Original, unmodified files.
+- Amiri. Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+
+CODE AND PICTURES
+- Page code, icons, patterns and the game were made for this site.
+- Visit counter: GoatCounter count.js (ISC License), loaded from its own server.
+
+NAMES
+Google, iPhone, Safari, Quran.com and other names belong to their owners. They appear only to say what a button, link or phone setting does.
+This site is not connected to or endorsed by any of them.
+
+SOMETHING OF YOURS HERE?
+Please open an issue on the site's GitHub page and it will be taken down.
