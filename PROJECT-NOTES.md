@@ -64,7 +64,7 @@ Sections: Home, Poem (read), Memorize, Games (Practice), Quiz, Progress, Setting
 
 **Poem / read:** all 61 verses with tashkeel; tap a word for its meaning; English translation and transliteration; footer note that meanings follow the classical commentaries incl. the author's *Fatḥ al-Aqfāl*, to review with a teacher. Print / Save as PDF works on iPhone.
 
-**Audio (Shaykh Saʿd al-Ghāmidī recording, `audio/ghamdi.mp3`, map `GHAMDI`):**
+**Audio: OFF since 2026-12-24.** The Shaykh Saʿd al-Ghāmidī recording was removed because no written permission was found. `RECITATION` in index.html switches it back on when a recording with permission exists. How it worked:
 - Play/Pause + square Stop; Stop keeps the verse so Play restarts it.
 - Play starts from the page/verse on screen, not verse 1; after a pause it continues unless you moved page.
 - The Shaykh's spoken chapter titles (`GHAMDI.heads`) play before a chapter's first verse; timings re-done with faster-whisper (no title before الخاتمة).
@@ -108,8 +108,8 @@ Sections: Home, Poem (read), Memorize, Games (Practice), Quiz, Progress, Setting
 ## 7. Sources and licences
 
 - Text: متن تحفة الأطفال والغلمان في تجويد القرآن, Sulaymān al-Jamzūrī (public domain).
-- Recitation: Shaykh Saʿd al-Ghāmidī, `audio/ghamdi.mp3`. **Where this file came from and its permission are not recorded in project memory: please verify** (see Open items).
-- Fonts: Scheherazade New, Amiri, IBM Plex Sans Arabic (all SIL OFL), self-hosted in `fonts/`.
+- Recitation: none for now (recording without written permission removed 2026-12-24).
+- Fonts: Scheherazade New, Amiri, IBM Plex Sans Arabic (all SIL OFL), self-hosted in `fonts/` with their licence texts.
 - Visitor count: GoatCounter (free).
 - Tap-to-hear Quran ayahs (sister site): Ibrahim Al-Akhdar (Hafs), qurancomplex.gov.sa; don't use Quran.com word-by-word audio.
 - Cloud "Allowed domains" list used before: `huggingface.co *.huggingface.co hf.co *.hf.co shamela.ws *.shamela.ws dorar.net *.dorar.net menbr.dawahai.online qurancomplex.gov.sa *.qurancomplex.gov.sa everyayah.com *.everyayah.com quran.com *.quran.com *.qurancdn.com` (+ `apps.apple.com` was suggested once).
@@ -118,7 +118,7 @@ Sections: Home, Poem (read), Memorize, Games (Practice), Quiz, Progress, Setting
 
 Open (needs a check or the owner):
 1. **Honors uses a crescent icon** (`id:"d3", ic:"crescent"`). This breaks the no-religious-symbols rule; replace it (e.g. lamp or arch).
-2. **Ghāmidī recording permission:** confirm the source and licence, add the quiet credit line in Settings.
+2. **A recitation with permission** (written yes from a reciter, or a free computer voice) to bring listening back.
 3. **Word meanings / English translation / transliteration source:** the site says they follow the classical commentaries. Under the sourcing rule they should be quotes from named scholars; check how they were written and label or replace if they are Claude's own wording.
 4. English audio stays off until natural male MP3s exist.
 5. The 2026-12-02 design pass (calm spacing, Arabic joins, roomier Recite) is live; the owner still had to check it on the iPhone.
