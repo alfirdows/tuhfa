@@ -6,7 +6,7 @@ TEXT
 - "Source" buttons only link to a scholar's book page. No text of that book is copied here.
 
 AUDIO
-- No recitation recording is included.
+- Recitation of the poem by Shaykh Sa'd al-Ghamidi, used with permission as stated by the site owner. It belongs to its owner and may not be reused from here.
 
 FONTS (all SIL Open Font License 1.1, https://openfontlicense.org; full texts are in the fonts/ folder)
 - IBM Plex Sans Arabic. Copyright 2017 IBM Corp. with Reserved Font Name "Plex". Original, unmodified files.
