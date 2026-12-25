@@ -35,7 +35,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 - Game questions and previews must use the poem's exact text, never made-up lines.
 - **Neutral wording (2026-11-01):** no masculine or feminine lines about the learner (use اكتمل… / تمّ… / ممتاز, not أحسنت / أتممت / أكملت). Standard imperatives (اضغط، راجع) are fine. No Bismillah / استعن بالله pop-ups (the matn's own basmala stays).
 - **Originality rule:** every design, label, icon, name and feature wording is made for these sites. Never copy another app's code, labels, name, logo, artwork or distinctive look. Warn the owner whenever a request gets close to copying. Use own Islamic/classical wording (e.g. خطأ / سقط / زيادة, مراجعة التسميع).
-- **Copyright rule (owner, 2026-12-24, overrides older decisions):** nothing owned by someone else goes on the site unless it is clearly public domain, clearly free-licensed for this use, or there is written permission. No reciter recordings, no scanned/shared PDFs, no quotes from books still in copyright (name the book and page and link to it instead). Every font, library and voice is listed in `CREDITS.txt`; add to it whenever something is added.
+- **Copyright rule (owner, 2026-12-24, overrides older decisions):** nothing owned by someone else goes on the site unless it is clearly public domain, clearly free-licensed for this use, or there is written permission. No reciter recordings without permission, no scanned/shared PDFs, no quotes from books still in copyright (name the book and page and link to it instead). Every font, library and voice is listed in `CREDITS.txt`; add to it whenever something is added.
 - **Credits:** one quiet line in Settings only, never on study screens.
 - **No accounts and no personal info** on the study site. Progress and recordings stay on the device until the learner deletes them.
 
@@ -43,7 +43,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 
 - **Shared-features rule:** every feature, fix or style change goes to BOTH Tuhfa and 99 Names (and every future site), in every language, without being asked twice. All text lives in the translation tables; new languages = add a block + a `data-lg` button. (If Tuhfa now lives in its own project, tell the owner when a change should also go to 99 Names.)
 - **Tidy, don't remove:** reorganize buttons; never remove a button or feature unless the owner explicitly asks.
-- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v78`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
+- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v79`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
 - Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the repo's remote URL (`fastaqim/tuhfa-` worked before the rename) (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
 - **Visitor count:** GoatCounter (account set in `GOAT` in index.html), private, nothing shown to visitors. Automated visits never count (`navigator.webdriver`, headless/playwright/bot user agents, localhost/file). Private Visits panel in Settings, unlocked per device by an owner hash link (see code). Needs "Allow adding visitor counts" ticked in GoatCounter.
 - **LICENSE:** all rights reserved (commit `8521e54`), shared publicly only so the site runs.
@@ -109,7 +109,7 @@ Sections: Home, Poem (read), Memorize, Games (Practice), Quiz, Progress, Setting
 ## 7. Sources and licences
 
 - Text: متن تحفة الأطفال والغلمان في تجويد القرآن, Sulaymān al-Jamzūrī (public domain).
-- Recitation: Shaykh Saʿd al-Ghāmidī, `audio/ghamdi.mp3`. **Where this file came from and its permission are not recorded in project memory: please verify** (see Open items).
+- Recitation: Shaykh Saʿd al-Ghāmidī, `audio/ghamdi.mp3`. Taken off 2026-12-24, put back 2026-12-25: the owner states it is used with permission (no written copy on file).
 - Fonts (all SIL OFL, self-hosted in `fonts/` with licence texts): IBM Plex Sans Arabic and Scheherazade New (official unmodified files; do not subset them, their names are reserved for the originals), Amiri.
 - Visitor count: GoatCounter (free).
 - Tap-to-hear Quran ayahs (sister site): Ibrahim Al-Akhdar (Hafs), qurancomplex.gov.sa; don't use Quran.com word-by-word audio.
@@ -119,7 +119,7 @@ Sections: Home, Poem (read), Memorize, Games (Practice), Quiz, Progress, Setting
 
 Open (needs a check or the owner):
 1. **Honors uses a crescent icon** (`id:"d3", ic:"crescent"`). This breaks the no-religious-symbols rule; replace it (e.g. lamp or arch).
-2. **Ghāmidī recording permission:** confirm the source and licence, add the quiet credit line in Settings.
+2. CLOSED 2026-12-25: the owner states the Ghāmidī recording is used with permission. Worth keeping a written copy.
 3. **Word meanings / English translation / transliteration source:** the site says they follow the classical commentaries. Under the sourcing rule they should be quotes from named scholars; check how they were written and label or replace if they are Claude's own wording.
 4. English audio stays off until natural male MP3s exist.
 5. The 2026-12-02 design pass (calm spacing, Arabic joins, roomier Recite) is live; the owner still had to check it on the iPhone.
