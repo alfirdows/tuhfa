@@ -43,7 +43,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 
 - **Shared-features rule:** every feature, fix or style change goes to BOTH Tuhfa and 99 Names (and every future site), in every language, without being asked twice. All text lives in the translation tables; new languages = add a block + a `data-lg` button. (If Tuhfa now lives in its own project, tell the owner when a change should also go to 99 Names.)
 - **Tidy, don't remove:** reorganize buttons; never remove a button or feature unless the owner explicitly asks.
-- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v79`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
+- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v81`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
 - Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the repo's remote URL (`fastaqim/tuhfa-` worked before the rename) (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
 - **Visitor count:** GoatCounter (account set in `GOAT` in index.html), private, nothing shown to visitors. Automated visits never count (`navigator.webdriver`, headless/playwright/bot user agents, localhost/file). Private Visits panel in Settings, unlocked per device by an owner hash link (see code). Needs "Allow adding visitor counts" ticked in GoatCounter.
 - **LICENSE:** all rights reserved (commit `8521e54`), shared publicly only so the site runs.
@@ -118,11 +118,11 @@ Sections: Home, Poem (read), Memorize, Games (Practice), Quiz, Progress, Setting
 ## 8. Open and suggested items
 
 Open (needs a check or the owner):
-1. **Honors uses a crescent icon** (`id:"d3", ic:"crescent"`). This breaks the no-religious-symbols rule; replace it (e.g. lamp or arch).
-2. CLOSED 2026-12-25: the owner states the Ghāmidī recording is used with permission. Worth keeping a written copy.
-3. **Word meanings / English translation / transliteration source:** the site says they follow the classical commentaries. Under the sourcing rule they should be quotes from named scholars; check how they were written and label or replace if they are Claude's own wording.
-4. English audio stays off until natural male MP3s exist.
-5. The 2026-12-02 design pass (calm spacing, Arabic joins, roomier Recite) is live; the owner still had to check it on the iPhone.
+1. English audio stays off until natural male MP3s exist.
+2. The owner still has to check the 2026-12-02 design pass (calm spacing, Arabic joins, roomier Recite) on the iPhone.
+3. Optional account on Firebase: pull request 9 waits for the owner's Firebase project. Bump the cache again when it is merged.
+
+Closed: Honors crescent (now a 3-day calendar) and the dark mode crescent (now a half-filled circle, 2026-12-26); meanings carry an honest label and a Source button; al-Ghāmidī recording is used with permission (keep a written copy).
 
 Suggested (owner has NOT asked; label as suggested and wait for a yes):
 - **Backup / restore file** (99 Names has it; Tuhfa doesn't) so progress can move between phones. Note: deleting the Home Screen app deletes its progress.
