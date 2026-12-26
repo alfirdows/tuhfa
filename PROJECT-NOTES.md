@@ -37,7 +37,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 - **Originality rule:** every design, label, icon, name and feature wording is made for these sites. Never copy another app's code, labels, name, logo, artwork or distinctive look. Warn the owner whenever a request gets close to copying. Use own Islamic/classical wording (e.g. خطأ / سقط / زيادة, مراجعة التسميع).
 - **Copyright rule (owner, 2026-12-24, overrides older decisions):** nothing owned by someone else goes on the site unless it is clearly public domain, clearly free-licensed for this use, or there is written permission. No reciter recordings without permission, no scanned/shared PDFs, no quotes from books still in copyright (name the book and page and link to it instead). Every font, library and voice is listed in `CREDITS.txt`; add to it whenever something is added.
 - **Credits:** one quiet line in Settings only, never on study screens.
-- **No accounts and no personal info** on the study site. Progress and recordings stay on the device until the learner deletes them.
+- **No account needed.** Progress and recordings stay on the device until the learner deletes them. Optional (26 Dec 2026): the one Alfirdows account, signed in on `https://alfirdows.github.io/account/`; `account.js` only connects this site to `/account/alfirdows-account.js` (repo `alfirdows.github.io`), which keeps a copy of `tuhfa2.*` progress. Recordings are never copied.
 
 ## 3. Standing build rules
 
@@ -127,7 +127,6 @@ Open (needs a check or the owner):
 Suggested (owner has NOT asked; label as suggested and wait for a yes):
 - **Backup / restore file** (99 Names has it; Tuhfa doesn't) so progress can move between phones. Note: deleting the Home Screen app deletes its progress.
 - A teacher/student portal like 99 Names' `/teacher/` was planned for Tuhfa "after 99 Names is finished" (accounts allowed ONLY in the portal; fairness, privacy, never delete students, hide instead; sisters' and brothers' classes separate with matching Arabic wording). Not started.
-- Optional personal account sync (live on 99 Names only).
 
 ## 9. Sister site (99 Names) for reference only
 

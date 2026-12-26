@@ -1,5 +1,5 @@
 /* Offline support: pages are fetched fresh when online (so updates reach everyone), and saved for offline use. */
-const CACHE="tuhfa-v79";
+const CACHE="tuhfa-v80";
 const CORE=["./","index.html","run.js","account.js","privacy.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","CREDITS.txt","audio/ghamdi.mp3","fonts/ScheherazadeNew-Regular.woff","fonts/ScheherazadeNew-Bold.woff","fonts/IBMPlexSansArabic-Regular.woff2","fonts/IBMPlexSansArabic-SemiBold.woff2","fonts/IBMPlexSansArabic-Bold.woff2"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -9,6 +9,8 @@ self.addEventListener("fetch",e=>{const req=e.request;if(req.method!=="GET")retu
  /* Calendar reminder files open straight in the phone's Calendar; never cache them as the page. */
  if(url.pathname.endsWith(".ics"))return;
  if(url.origin!==location.origin)return; /* sign-in, sync and visit counts always go straight to the internet */
+ /* The shared Alfirdows account file is always fetched fresh, so every site runs the same version. */
+ if(url.pathname.startsWith("/account/"))return;
  /* Other pages (privacy.html) are saved under their own name, never as the main page. */
  if((req.mode==="navigate"&&!/\.html$/.test(url.pathname))||url.pathname.endsWith("/index.html")||url.pathname.endsWith("/")){
   e.respondWith(fetch(req,{cache:"no-cache"}).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put("index.html",cp));return r}).catch(()=>caches.match("index.html")));return}
