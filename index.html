@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tasnim.goatcounter.com; media-src 'self' blob:; connect-src 'self' https://*.goatcounter.com https://pvxhnyioqiiaaysgfpix.supabase.co; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tasnim.goatcounter.com; media-src 'self' blob:; connect-src 'self' https://*.goatcounter.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>متن تحفة الأطفال · Matn Tuhfat al-Atfal</title>
 <meta name="description" content="متن تحفة الأطفال والغلمان في تجويد القرآن للشيخ سليمان الجمزوري: ٦١ بيتًا مشكولة مع معاني الكلمات، وترجمة إنجليزية وحروف لاتينية، وأدوات للحفظ والألعاب والاختبار. Matn Tuhfat al-Atfal with tashkeel, word meanings, English translation, transliteration, memorization, games and quizzes.">
@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23234a73'/%3E%3Cpath d='M20 13c-2.5-2-6-2.5-9-2v16c3-.5 6.5 0 9 2 2.5-2 6-2.5 9-2V11c-3-.5-6.5 0-9 2zM20 13v16' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/ScheherazadeNew-Regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "متن تحفة الأطفال · Matn Tuhfat al-Atfal", "url": "https://alfirdows.github.io/tuhfa/", "inLanguage": ["ar", "en"], "about": {"@type": "Book", "name": "تحفة الأطفال والغلمان في تجويد القرآن", "alternateName": ["Tuhfat al-Atfal", "Tuhfatul Atfal", "متن تحفة الأطفال"], "author": {"@type": "Person", "name": "سليمان بن حسين الجمزوري", "alternateName": "Sulayman al-Jamzuri"}, "inLanguage": "ar"}}</script>
-<script>/* back from Google sign-in: keep the sign-in that came back in the address for account.js, before the page reads the address */(function(){var h=location.hash;if(!/access_token=|error_description=/.test(h))return;var p=new URLSearchParams(h.slice(1));try{sessionStorage.setItem("tuhfaGret",JSON.stringify({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),expires_in:+p.get("expires_in")||3600}))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#home")})();</script>
+<script>/* back from Google sign-in: keep the answer that came back in the address for cloud.js, before the page reads the address */(function(){var h=location.hash;if(!/[#&]state=/.test(h)||!/[#&](id_token|error)=/.test(h))return;try{sessionStorage.setItem("acctReturn",h.slice(1))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#home")})();</script>
 <script>try{var th=(JSON.parse(localStorage.getItem("tuhfa2.settings"))||{}).theme;if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>/* Layout: limestone pages with deep tile-blue and turquoise accents and small touches of gold, after the stonework,
    striped (ablaq) arches and painted lattice of classical Islamic architecture. Amiri (book Naskh) for the matn,
@@ -1751,7 +1751,8 @@ html[lang="ar"] body,html[lang="ar"] body *,[lang="ar"],[lang="ar"] *{letter-spa
 </div></footer>
 <div id="sheet"></div><div id="modal"></div><div id="print"></div>
 <script src="run.js?v=7" defer></script>
-<script src="account.js?v=3" defer></script>
+<script src="cloud.js?v=1" defer></script>
+<script src="account.js?v=4" defer></script>
 <script>
 /* One audio at a time (same on every site): whenever any sound starts (lesson audio, a word, a recording, English),
    every other sound stops first, and each player is told so it can reset its buttons. */
