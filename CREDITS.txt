@@ -15,6 +15,7 @@ FONTS (all SIL Open Font License 1.1, https://openfontlicense.org; full texts ar
 
 CODE AND PICTURES
 - Page code, icons, patterns and the game were made for this site.
+- Firebase JavaScript SDK 13.5.1 (optional accounts), vendor/firebase-13.5.1.js. Copyright Google LLC. Apache License 2.0; it includes small parts under the BSD 3-Clause, 0BSD and ISC licences. Full texts: vendor/firebase-LICENSE.
 - Visit counter: GoatCounter count.js (ISC License), loaded from its own server.
 
 NAMES

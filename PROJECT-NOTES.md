@@ -37,13 +37,13 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 - **Originality rule:** every design, label, icon, name and feature wording is made for these sites. Never copy another app's code, labels, name, logo, artwork or distinctive look. Warn the owner whenever a request gets close to copying. Use own Islamic/classical wording (e.g. خطأ / سقط / زيادة, مراجعة التسميع).
 - **Copyright rule (owner, 2026-12-24, overrides older decisions):** nothing owned by someone else goes on the site unless it is clearly public domain, clearly free-licensed for this use, or there is written permission. No reciter recordings without permission, no scanned/shared PDFs, no quotes from books still in copyright (name the book and page and link to it instead). Every font, library and voice is listed in `CREDITS.txt`; add to it whenever something is added.
 - **Credits:** one quiet line in Settings only, never on study screens.
-- **No accounts and no personal info** on the study site. Progress and recordings stay on the device until the learner deletes them.
+- **No personal info** on the study site, except the optional account (section 10). Progress and recordings stay on the device until the learner deletes them.
 
 ## 3. Standing build rules
 
 - **Shared-features rule:** every feature, fix or style change goes to BOTH Tuhfa and 99 Names (and every future site), in every language, without being asked twice. All text lives in the translation tables; new languages = add a block + a `data-lg` button. (If Tuhfa now lives in its own project, tell the owner when a change should also go to 99 Names.)
 - **Tidy, don't remove:** reorganize buttons; never remove a button or feature unless the owner explicitly asks.
-- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v79`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
+- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `tuhfa-v80`), and `run.js?v=N` in index.html whenever run.js changes (now v=7). sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
 - Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the repo's remote URL (`fastaqim/tuhfa-` worked before the rename) (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
 - **Visitor count:** GoatCounter (account set in `GOAT` in index.html), private, nothing shown to visitors. Automated visits never count (`navigator.webdriver`, headless/playwright/bot user agents, localhost/file). Private Visits panel in Settings, unlocked per device by an owner hash link (see code). Needs "Allow adding visitor counts" ticked in GoatCounter.
 - **LICENSE:** all rights reserved (commit `8521e54`), shared publicly only so the site runs.
@@ -127,8 +127,18 @@ Open (needs a check or the owner):
 Suggested (owner has NOT asked; label as suggested and wait for a yes):
 - **Backup / restore file** (99 Names has it; Tuhfa doesn't) so progress can move between phones. Note: deleting the Home Screen app deletes its progress.
 - A teacher/student portal like 99 Names' `/teacher/` was planned for Tuhfa "after 99 Names is finished" (accounts allowed ONLY in the portal; fairness, privacy, never delete students, hide instead; sisters' and brothers' classes separate with matching Arabic wording). Not started.
-- Optional personal account sync (live on 99 Names only).
 
 ## 9. Sister site (99 Names) for reference only
 
 Same house style and shared code (run.js, recite engine, audio controls AUP, certificate, Recently deleted, calm spacing). 99-Names-only items (its PDF, al-Sa'di meanings, Chatterbox voice, teacher portal on Supabase, review-plan PDF) stay in the 99 Names project.
+
+## 10. Optional account (Firebase, since 2026-12-26)
+
+- Strictly opt-in. The site works fully without it, and nothing contacts Google until someone opens an account. Free Spark plan, no card.
+- One Firebase project serves Tuhfa and 99 Names. Each site has its own sign-in on the phone and its own Firestore collection (`tuhfa_sync`, `asma_sync`), one document per person: `data`, `rev`, `at`.
+- `cloud.js` (talks to Firebase) is IDENTICAL in both repos, like run.js: change both and bump `cloud.js?v=N`. `account.js` holds the screens. The three public values in `CFG` at the top come from the Firebase console; while they are empty the account doors stay hidden.
+- `firestore.rules` is what must be published in the console (own document only, fixed fields, size limit). It is the only thing protecting the data, so test any change with the Firestore emulator.
+- Google sign-in is a full-page trip to Google and back with scope `openid email`, so Google never sends a name or photo. The two site addresses must be listed as redirect URIs on the "Web client (auto created by Google Service)". Don't switch to Firebase's pop-up or redirect: the first asks for the profile, the second fails in iPhone Safari outside Firebase Hosting.
+- "Delete my account" asks for the password (or Google) again, then erases both sites' copies and the account.
+- `vendor/firebase-13.5.1.js` is built from the official npm package (Apache 2.0); the exact parts are listed at the top of cloud.js.
+- No "forgot password" screen yet (suggested).
